@@ -19,5 +19,5 @@ public abstract class Reward {
         this.suffix = suffix;
     }
 
-    public abstract void giveReward(Player player, Event event);
+    public abstract void giveReward(Player player, Event event, boolean doubleReward);
 }

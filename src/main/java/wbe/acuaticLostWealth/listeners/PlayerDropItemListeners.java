@@ -24,7 +24,7 @@ public class PlayerDropItemListeners implements Listener {
 
     public PlayerDropItemListeners(AcuaticLostWealth plugin) {
         this.plugin = plugin;
-        this.utilities = new Utilities(plugin);
+        this.utilities = new Utilities();
     }
 
     @EventHandler(priority = EventPriority.NORMAL)

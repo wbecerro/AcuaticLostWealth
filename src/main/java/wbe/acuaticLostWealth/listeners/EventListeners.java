@@ -16,5 +16,11 @@ public class EventListeners {
 
         pluginManager.registerEvents(new PlayerDropItemListeners(plugin), plugin);
         pluginManager.registerEvents(new PlayerFishListeners(plugin), plugin);
+        pluginManager.registerEvents(new RemoveBaitListeners(), plugin);
+        pluginManager.registerEvents(new InventoryPickupItemListeners(), plugin);
+        pluginManager.registerEvents(new PlayerJoinListeners(), plugin);
+        pluginManager.registerEvents(new PlayerQuitListeners(), plugin);
+        pluginManager.registerEvents(new CaptureTrophyListeners(), plugin);
+        pluginManager.registerEvents(new PlayerInteractListener(), plugin);
     }
 }

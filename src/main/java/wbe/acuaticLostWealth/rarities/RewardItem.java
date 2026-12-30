@@ -1,6 +1,5 @@
 package wbe.acuaticLostWealth.rarities;
 
-import org.bukkit.Location;
 import org.bukkit.entity.Item;
 import org.bukkit.entity.Player;
 import org.bukkit.event.Event;
@@ -24,18 +23,21 @@ public class RewardItem extends Reward {
         this.item = item;
     }
 
-    public void giveReward(Player player, Event event) {
+    public void giveReward(Player player, Event event, boolean doubleReward) {
         if(!(event instanceof PlayerFishEvent fishEvent)) {
             return;
         }
 
-        if(fishEvent.getCaught() instanceof Item) {
-            fishEvent.getCaught().remove();
+        if(fishEvent.getCaught() instanceof Item reward) {
+            if(doubleReward) {
+                ItemStack copy = new ItemStack(getItem());
+                copy.setAmount(getItem().getAmount() * 2);
+                reward.setItemStack(copy);
+                reward.setOwner(player.getUniqueId());
+            } else {
+                reward.setItemStack(getItem());
+                reward.setOwner(player.getUniqueId());
+            }
         }
-
-        Location playerLocation = player.getLocation();
-        Item rewardItem = playerLocation.getWorld().dropItem(playerLocation, getItem());
-        rewardItem.setOwner(player.getUniqueId());
-        rewardItem.setPickupDelay(0);
     }
 }

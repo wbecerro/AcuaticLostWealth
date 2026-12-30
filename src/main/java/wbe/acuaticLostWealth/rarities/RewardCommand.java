@@ -23,7 +23,7 @@ public class RewardCommand extends Reward {
         this.command = command;
     }
 
-    public void giveReward(Player player, Event event) {
+    public void giveReward(Player player, Event event, boolean doubleReward) {
         if(!(event instanceof PlayerFishEvent fishEvent)) {
             return;
         }
@@ -34,5 +34,9 @@ public class RewardCommand extends Reward {
 
         String command = getCommand().replace("%player%", player.getName());
         Bukkit.getServer().dispatchCommand(Bukkit.getConsoleSender(), command);
+
+        if(doubleReward) {
+            Bukkit.getServer().dispatchCommand(Bukkit.getConsoleSender(), command);
+        }
     }
 }

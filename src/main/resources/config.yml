@@ -2,13 +2,14 @@ Config:
   baseItemChance: 15
   baseCreatureChance: 0
   baseDoubleDropChance: 0
+  baseTrophyChance: 0.5
   itemMode: "Objetos"
   creatureMode: "Criaturas"
 
 Messages:
   noPermission: "&b[&cPesca&b] &eNo tienes permiso para hacer esto."
   rodGiven: "&b[&cPesca&b] &eHas conseguido una &lCaña de Ebisu."
-  rodArguments: "&b[&cPesca&b] &eEl uso es /acuaticlostwealth rod <Prob. objeto> <Prob. criatura> <Prob. objeto alt.> <Prob. criatura alt.> [jugador]."
+  rodArguments: "&b[&cPesca&b] &eEl uso es /acuaticlostwealth rod <Prob. objeto> <Prob. criatura> <Prob. objeto alt.> <Prob. criatura alt.> [Jugador]."
   notEnoughArgs: "&b[&cPesca&b] &eNo has especificado suficientes argumentos."
   modeChanged: "&d&lModo cambiado a %mode%"
   doubleDropAdded: "&b[&cPesca&b] &eSe ha añadido probabilidad de doble recompensa al objeto."
@@ -18,16 +19,30 @@ Messages:
   itemChanceArguments: "&b[&cPesca&b] &eEl uso es /acuaticlostwealth itemChance <Probabilidad>."
   creatureChanceAdded: "&b[&cPesca&b] &eSe ha añadido probabilidad de criaturas al objeto."
   creatureChanceArguments: "&b[&cPesca&b] &eEl uso es /acuaticlostwealth creatureChance <Probabilidad>."
+  trophyChanceAdded: "&b[&cPesca&b] &eSe ha añadido probabilidad de trofeos al objeto."
+  trophyChanceArguments: "&b[&cPesca&b] &eEl uso es /acuaticlostwealth trophyChance <Probabilidad>."
   boostRarityAdded: "&b[&cPesca&b] &eSe ha añadido probabilidad extra de %rarity% al objeto."
   boostRarityArguments: "&b[&cPesca&b] &eEl uso es /acuaticlostwealth boostRarity <Rareza> <Porcentaje en base 0>."
+  baitGiven: "&b[&cPesca&b] &eHas conseguido un cebo %bait%."
+  baitArguments: "&b[&cPesca&b] &eEl uso es /acuaticlostwealth bait <Tipo> [Cantidad] [Jugador]."
+  trophyUnlocked: "&b[&cPesca&b] &eHas desbloqueado el trofeo %trophy%&e de rareza %rarity%&e."
+  alreadyUnlockedTrophy: "&b[&cPesca&b] &eYa tienes desbloqueado el trofeo %trophy%&e de rareza %rarity%&e."
+  trophyGiven: "&b[&cPesca&b] &eHas conseguido un trofeo %trophy%&e de rareza %rarity%&e."
+  trophyArguments: "&b[&cPesca&b] &eEl uso es /acuaticlostwealth trophy <Trofeo> <Rareza> [Jugador]."
   reload: "&b[&cPesca&b] &eEl plugin se ha recargado con éxito."
+  trophyListHeaderFooter: "&d&m-===-&b [&cTrofeos&b] &d&m-===-"
+  trophyListLine: "%trophy% %acuaticlostwealth_bronze_%trophyid%_trophy%%acuaticlostwealth_silver_%trophyid%_trophy%%acuaticlostwealth_gold_%trophyid%_trophy%%acuaticlostwealth_diamond_%trophyid%_trophy%%acuaticlostwealth_secret_%trophyid%_trophy% &7(%acuaticlostwealth_%trophyid%_catches%)"
   help:
     - "&b/alw &eMuestra esta página."
-    - "&b/alw rod <Prob. objeto> <Prob. criatura> <Prob. objeto alt.> <Prob. criatura alt.> [jugador] &eDa una &lCaña de Ebisu."
+    - "&b/alw rod <Prob. objeto> <Prob. criatura> <Prob. objeto alt.> <Prob. criatura alt.> [Jugador] &eDa una &lCaña de Ebisu."
     - "&b/alw double <Probabilidad> &eAñade probabilidad de doble recompensa al objeto."
     - "&b/alw itemChance <Probabilidad> &eAñade probabilidad de objetos al objeto."
     - "&b/alw creatureChance <Probabilidad> &eAñade probabilidad de criaturas al objeto."
     - "&b/alw boostRarity <Rareza> <Porcentaje en base 0> &eAñade probabilidad de encontrar más una rareza."
+    - "&b/alw trophyChance <Probabilidad> &eAñade probabilidad de trofeos."
+    - "&b/alw trophy <Trofeo> <Rareza> [Jugador] &eDa un trofeo"
+    - "&b/alw list &eMuestra la lista de trofeos"
+    - "&b/alw bait <Tipo> [Cantidad] [Jugador] &eDa un cebo."
     - "&b/alw reload &eRecarga la configuración del plugin."
     - "&b"
     - "&eLeyenda: &b<> &eObligatorio  &b[] &eOpcional"
@@ -36,6 +51,7 @@ Sounds:
   doubleDropSound: ENTITY_PLAYER_LEVELUP
   changeModeSound: BLOCK_LEVER_CLICK
   fishCaughtSound: BLOCK_BELL_USE
+  trophyCaughtSound: BLOCK_AMETHYST_BLOCK_RESONATE
 
 Items:
   FishingRod:
@@ -50,7 +66,119 @@ Items:
     itemChance: "&7Probabilidad de objetos: &d%item_chance%%"
     creatureChance: "&7Probabilidad de criaturas: &d%creature_chance%%"
     doubleChance: "&7Probabilidad de doble: &d%double_chance%%"
+    trophyChance: "&7Probabilidad de trofeos: &d%trophy_chance%%"
     boostChance: "&7Probabilidad de %rarity%&7: &d%boost_chance%%"
+  Baits:
+    BaitObjetos:
+      material: PUFFERFISH
+      name: "&9&lCebo de objetos"
+      lore:
+        - ""
+        - "&7Cebo compuesto de ciertos componentes"
+        - "&7magnéticos y biológicos para atraer objetos."
+        - ""
+        - "&7Efectos:"
+      glow: true
+      effects:
+        itemChance:
+          value: 0.1
+          lore: "  &8» &a+%value%%&7 de probabilidad de objetos"
+
+Trophy:
+  lockedIcon: "⭕"
+  unlockedIcon: "⏺"
+  rarities:
+    bronze:
+      name: "&6Bronce"
+      weight: 3000
+      color: "&6"
+      hideLocked: false
+    silver:
+      name: "&8Plata"
+      weight: 1000
+      color: "&8"
+      hideLocked: false
+    gold:
+      name: "&eOro"
+      weight: 200
+      color: "&e"
+      hideLocked: false
+      pity: 50
+    diamond:
+      name: "&bDiamante"
+      broadcast: "&b[&cPesca&b] &e%player% &eha encontrado un trofeo %trophy% &ede rareza %rarity%&e."
+      weight: 20
+      color: "&b"
+      hideLocked: false
+      pity: 250
+    secret:
+      name: "&5Secreta"
+      broadcast: "&b[&cPesca&b] &e%player% &eha encontrado un trofeo %trophy% &ede rareza %rarity%&e."
+      weight: 1
+      color: "&5"
+      hideLocked: true
+  trophies:
+    common:
+      chance: 50
+      material: PUFFERFISH
+      name: "&b&lTrofeo común"
+      lore:
+        - ""
+        - "&7Trofeo común pescado en el mar."
+        - "&7Rareza: %rarity%"
+        - ""
+        - "&7Efecto:"
+        - "  &8» &a+%value%&7 de suerte"
+        - ""
+        - "&eClic para consumir."
+      glow: true
+      condition: always
+      effects:
+        tiers:
+          bronze:
+            value: 0.5
+          silver:
+            value: 1
+          gold:
+            value: 1.5
+          diamond:
+            value: 2
+          secret:
+            value: 4
+        effect:
+          addModifierValue:
+            attribute: luck
+    rare:
+      chance: 100
+      material: PUFFERFISH
+      name: "&9&lTrofeo raro"
+      lore:
+        - ""
+        - "&7Trofeo raro pescado en el mar."
+        - "&7Rareza: %rarity%"
+        - ""
+        - "&7Efecto:"
+        - "  &8» &a+%value%%&7 de velocidad de movimiento"
+        - ""
+        - "&eClic para consumir."
+      glow: true
+      condition: always
+      effects:
+        tiers:
+          bronze:
+            value: 0.05
+          silver:
+            value: 0.1
+          gold:
+            value: 0.15
+          diamond:
+            value: 0.2
+          secret:
+            value: 0.4
+        effect:
+          addModifierScale:
+            attribute: movement_speed
+
 
 # Para desbloquear una criatura hará falta tener el permiso de ese tier acuaticlostwealth.creatures.tier Ej: acuaticlostwealth.creatures.common
 Rarities:
